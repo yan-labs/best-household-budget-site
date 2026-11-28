@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hearth &amp; Ledger — Household Budget</title>
+<meta name="description" content="Hearth & Ledger keeps one household's money in one place: monthly budgets, every expense, upcoming bills, savings goals and a plain-English report.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="#/">
+      <span class="brand-mark" aria-hidden="true">⌂</span>
+      <span class="brand-name">Hearth <em>&amp;</em> Ledger</span>
+      <span class="brand-sub">the Alvarez household</span>
+    </a>
+    <nav class="mainnav" aria-label="Main">
+      <a href="#/" data-nav="dashboard">Dashboard</a>
+      <a href="#/budget" data-nav="budget">Budget</a>
+      <a href="#/expenses" data-nav="expenses">Expenses</a>
+      <a href="#/bills" data-nav="bills">Bills</a>
+      <a href="#/goals" data-nav="goals">Goals</a>
+      <a href="#/reports" data-nav="reports">Reports</a>
+    </nav>
+    <label class="month-picker">
+      <span>Month</span>
+      <select id="month-select" aria-label="Choose month"></select>
+    </label>
+  </div>
+</header>
+
+<main class="wrap" id="view" aria-live="polite"></main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <p><strong>Hearth &amp; Ledger</strong> — a household budget kept by Maya &amp; Tom Alvarez.
+    Every figure on this site is the household's own record; nothing leaves this browser.</p>
+    <p class="footer-links">
+      <a href="#/reports">Monthly report</a> ·
+      <a href="#/goals">Savings goals</a> ·
+      <a href="#/bills">Bills due soon</a> ·
+      <a href="#/expenses">All expenses</a>
+    </p>
+    <p class="fineprint">Made for the Alvarez family · Works offline · Data stays on this device</p>
+  </div>
+</footer>
+
+<script src="data.js"></script>
+<script src="charts.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
