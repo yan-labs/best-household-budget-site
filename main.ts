@@ -11,7 +11,7 @@
 //   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 // In the grader MAKEFUN_OUTPUT_DIR is unset and /output is used.
 
-import { cpSync, existsSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildDossier } from "./vendor/makefun-frontend.ts";
@@ -20,8 +20,15 @@ const repoRoot = dirname(fileURLToPath(import.meta.url));
 const outputDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 
 // Start from a clean output directory so a stale file from an
-// earlier run can never ride along with the entry.
-if (existsSync(outputDir)) rmSync(outputDir, { recursive: true, force: true });
+// earlier run can never ride along with the entry. Only the
+// directory's contents are removed, never the directory itself:
+// in the grader /output is a mount owned by root, and removing it
+// as the unprivileged grader user fails with EPERM (exit 1).
+if (existsSync(outputDir)) {
+  for (const entry of readdirSync(outputDir)) {
+    rmSync(join(outputDir, entry), { recursive: true, force: true });
+  }
+}
 mkdirSync(outputDir, { recursive: true });
 
 cpSync(join(repoRoot, "app"), join(outputDir, "app"), { recursive: true });
